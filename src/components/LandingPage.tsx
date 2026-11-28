@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { api, type Estadisticas } from '../services/api';
 import { VARIEDADES, LOGO_URL } from '../data/variedades';
 import ContactoSection from './ContactoSection';
+import ThemeToggle from '../theme/ThemeToggle';
 import PoliticaPrivacidad, { abrirPrivacidad } from './PoliticaPrivacidad';
 
 interface LandingPageProps {
@@ -70,6 +71,7 @@ function Navbar({ onLogin }: { onLogin: () => void }) {
                 {link.label}
               </a>
             ))}
+            <ThemeToggle className="ml-3" />
             <button
               onClick={onLogin}
               className={`ml-3 px-6 py-2.5 rounded-xl font-bold text-sm transition-all duration-300 flex items-center gap-2 shadow-lg hover:shadow-xl hover:scale-105 ${
@@ -83,7 +85,9 @@ function Navbar({ onLogin }: { onLogin: () => void }) {
             </button>
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile: tema + menú */}
+          <div className="lg:hidden flex items-center gap-2">
+          <ThemeToggle compacto />
           <button
             onClick={() => setIsOpen(!isOpen)}
             className={`lg:hidden p-2 rounded-xl transition-all ${
@@ -92,6 +96,7 @@ function Navbar({ onLogin }: { onLogin: () => void }) {
           >
             <i className={`bi ${isOpen ? 'bi-x-lg' : 'bi-list'} text-2xl`}></i>
           </button>
+          </div>
         </div>
 
         {/* Mobile Menu */}

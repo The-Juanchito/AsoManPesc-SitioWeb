@@ -1,3 +1,4 @@
+import ThemeToggle from '../theme/ThemeToggle';
 import { ReactNode, useState } from 'react';
 import { LOGO_URL } from '../data/variedades';
 import { useAuth, UserRole } from '../context/AuthContext';
@@ -69,6 +70,7 @@ export default function DashboardLayout({ children, currentPage, onNavigate }: D
         </button>
         <img src={LOGO_URL} alt="Logo AsoManPesc" className="w-8 h-8 rounded-full object-cover ring-2 ring-amber-400" />
         <span className="font-bold text-green-800">AsoManPesc</span>
+        <ThemeToggle className="ml-auto" />
       </header>
 
       {/* Fondo oscuro (móvil) */}
@@ -116,6 +118,10 @@ export default function DashboardLayout({ children, currentPage, onNavigate }: D
               <p className="text-sm font-medium truncate">{user?.name}</p>
               <p className="text-[10px] text-green-300"><i className={`bi ${getRoleIcon(user!.role)} me-1 text-amber-400`}></i>{getRoleLabel(user!.role)}</p>
             </div>
+          </div>
+          <div className="flex items-center justify-between text-xs text-green-200 mb-3 px-1">
+            <span>Modo de color</span>
+            <ThemeToggle />
           </div>
           <button onClick={logout}
             className="w-full bg-red-500/20 text-red-200 hover:bg-red-500/30 py-2.5 rounded-xl text-sm font-medium flex items-center justify-center gap-2 transition-colors">

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import ThemeToggle from '../theme/ThemeToggle';
 import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { LOGO_URL } from '../data/variedades';
@@ -84,10 +85,13 @@ export default function LoginPage({ onBack }: LoginPageProps) {
       </div>
 
       <div className="relative w-full max-w-md">
-        <button onClick={onBack} className="mb-4 text-white/80 hover:text-white flex items-center gap-2 transition-colors">
-          <i className="bi bi-arrow-left"></i>
-          Volver al inicio
-        </button>
+        <div className="mb-4 flex items-center justify-between">
+          <button onClick={onBack} className="text-white/80 hover:text-white flex items-center gap-2 transition-colors">
+            <i className="bi bi-arrow-left"></i>
+            Volver al inicio
+          </button>
+          <ThemeToggle />
+        </div>
 
         <div className="bg-white rounded-3xl shadow-2xl p-8">
           <div className="text-center mb-8">

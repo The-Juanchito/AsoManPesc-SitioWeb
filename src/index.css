@@ -1,4 +1,4 @@
-@layer bootstrap, theme, base, components, utilities;
+@layer dark, bootstrap, theme, base, components, utilities;
 
 @import "tailwindcss";
 /* Bootstrap en una capa inferior para que las clases de Tailwind tengan prioridad */
@@ -201,4 +201,100 @@ aside[style*="translate-x-0"] nav button:nth-child(6) { animation-delay: 0.3s; }
   #reporte-imprimible { position: absolute; left: 0; top: 0; width: 100%; }
   #reporte-imprimible .print-only { display: flex !important; }
   .no-print { display: none !important; }
+}
+
+/* =====================================================
+   MODO OSCURO (clase "dark" en <html>; no se aplica al imprimir)
+   ===================================================== */
+@media not print {
+  html.dark { color-scheme: dark; --bs-border-color: #2a3a33; --bs-body-color: #e5e7eb; --bs-body-bg: #0b1210; }
+  html.dark body { background: #0b1210; color: #e5e7eb; }
+  html.dark ::-webkit-scrollbar-track { background: #14201a; }
+
+  /* Superficies */
+  .dark .bg-white\/80, .dark .bg-white\/95, .dark .bg-white\/98 { background-color: rgba(15, 25, 20, 0.96); }
+  .dark .bg-gray-50 { background-color: #101a15; }
+  .dark .bg-gray-100 { background-color: #1c2923; }
+  .dark .bg-gray-200 { background-color: #2a3830; }
+  .dark .bg-green-50 { background-color: #12261b; }
+  .dark .bg-green-50\/50 { background-color: rgba(18, 38, 27, 0.5); }
+  .dark .bg-green-100 { background-color: #17382a; }
+  .dark .bg-amber-50 { background-color: #2a2210; }
+  .dark .bg-amber-100 { background-color: #3a2e10; }
+  .dark .bg-yellow-100 { background-color: #38300f; }
+  .dark .bg-orange-100 { background-color: #3d2510; }
+  .dark .bg-blue-50 { background-color: #10233a; }
+  .dark .bg-blue-100 { background-color: #14304f; }
+  .dark .bg-red-50 { background-color: #331517; }
+  .dark .bg-red-100 { background-color: #4a1d1f; }
+
+  /* Degradados claros */
+  .dark .from-green-50 { --tw-gradient-from: #0f1f17; }
+  .dark .from-white { --tw-gradient-from: #0b1210; }
+  .dark .to-white { --tw-gradient-to: #0b1210; }
+  .dark .to-amber-50 { --tw-gradient-to: #1f1a0c; }
+  .dark .to-green-50 { --tw-gradient-to: #0f1f17; }
+  .dark .from-amber-50 { --tw-gradient-from: #241d0d; }
+  .dark .from-blue-50 { --tw-gradient-from: #0e1f33; }
+  .dark .from-gray-50 { --tw-gradient-from: #101a15; }
+  .dark .from-green-100 { --tw-gradient-from: #14301f; }
+  .dark .to-green-100 { --tw-gradient-to: #14301f; }
+  .dark .to-orange-50 { --tw-gradient-to: #241608; }
+  .dark .to-blue-100 { --tw-gradient-to: #14304f; }
+
+  /* Textos */
+  .dark .text-gray-800, .dark .text-gray-900 { color: #f3f4f6; }
+  .dark .text-gray-700 { color: #e2e8e5; }
+  .dark .text-gray-600 { color: #c3cec9; }
+  .dark .text-gray-500 { color: #a3b0aa; }
+  .dark .text-gray-400 { color: #8a9892; }
+  .dark .text-green-900 { color: #bbf7d0; }
+  .dark .text-green-800 { color: #86efac; }
+  .dark .text-green-700, .dark .text-green-600 { color: #4ade80; }
+  .dark .text-amber-900, .dark .text-amber-800 { color: #fde68a; }
+  .dark .text-red-800, .dark .text-red-900 { color: #fecaca; }
+  .dark .text-blue-800, .dark .text-blue-900 { color: #bfdbfe; }
+  .dark .text-yellow-800, .dark .text-yellow-900 { color: #fef08a; }
+  .dark .text-amber-700 { color: #fcd34d; }
+  .dark .text-amber-600 { color: #fbbf24; }
+  .dark .text-yellow-700 { color: #fde047; }
+  .dark .text-blue-700 { color: #bfdbfe; }
+  .dark .text-blue-600 { color: #93c5fd; }
+  .dark .text-red-700 { color: #fecaca; }
+  .dark .text-red-600 { color: #fca5a5; }
+  .dark .text-rose-600 { color: #fda4af; }
+  .dark .text-purple-600 { color: #d8b4fe; }
+
+  /* Bordes y anillos */
+  .dark .border-gray-50, .dark .border-gray-100 { border-color: #22302a; }
+  .dark .border-gray-200, .dark .border-gray-300 { border-color: #31423a; }
+  .dark .border-green-100 { border-color: #1f3a2b; }
+  .dark .border-green-200 { border-color: #2a4a39; }
+  .dark .border-amber-200 { border-color: #5a4514; }
+  .dark .border-red-200 { border-color: #5c2a2c; }
+  .dark .border-blue-200 { border-color: #1e3a5f; }
+  .dark .ring-green-200 { --tw-ring-color: #2a4a39; }
+  .dark .divide-gray-100 > :not(:last-child), .dark .divide-gray-200 > :not(:last-child) { border-color: #22302a; }
+
+  /* Efectos hover claros */
+  .dark .hover\:bg-green-50:hover { background-color: #17382a; }
+  .dark .hover\:bg-gray-50:hover, .dark .hover\:bg-gray-100:hover { background-color: #1c2923; }
+  .dark .hover\:bg-amber-50:hover { background-color: #2a2210; }
+  .dark .hover\:text-green-700:hover { color: #86efac; }
+
+  /* Formularios */
+  .dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+  .dark textarea, .dark select {
+    background-color: #1a2620; color: #e5e7eb; border-color: #31423a;
+  }
+  .dark input::placeholder, .dark textarea::placeholder { color: #7d8b85; }
+  .dark table { color: inherit; }
+  .dark .shadow-lg, .dark .shadow-xl, .dark .shadow-md, .dark .shadow-2xl { --tw-shadow-color: rgba(0, 0, 0, 0.5); }
+}
+
+/* Bootstrap marca .bg-white con !important (y está en una capa), así que solo gana otro !important en una capa anterior */
+@layer dark {
+  @media not print {
+    .dark .bg-white { background-color: #16211c !important; }
+  }
 }
