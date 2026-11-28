@@ -1,3 +1,4 @@
+import ThemeToggle from '../theme/ThemeToggle';
 import { useAuth } from '../context/AuthContext';
 import { LOGO_URL } from '../data/variedades';
 
@@ -57,7 +58,7 @@ export default function AdminSidebar({ currentPage, onNavigate, onGoHome, onLogo
             <img src={LOGO_URL} alt="Logo AsoManPesc" className="w-11 h-11 rounded-full object-cover shadow-lg ring-2 ring-amber-400" />
             <div>
               <h2 className="font-bold text-base">AsoManPesc</h2>
-              <p className="text-[10px] text-green-300 flex items-center gap-1">
+              <p className="text-[10px] text-green-300 flex items-center gap-1 truncate">
                 <i className="bi bi-shield-fill-check text-amber-400"></i>
                 Panel Administrador
               </p>
@@ -135,6 +136,7 @@ export default function AdminSidebar({ currentPage, onNavigate, onGoHome, onLogo
                 Administrador
               </p>
             </div>
+            <ThemeToggle compacto className="!w-9 !h-9" />
             <button
               onClick={onLogout}
               className="p-2 hover:bg-red-500/20 rounded-lg transition-colors text-red-300 hover:text-red-200"
