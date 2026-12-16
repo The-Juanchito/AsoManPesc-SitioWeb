@@ -1,3 +1,4 @@
+import GaleriaTrabajo from './GaleriaTrabajo';
 import { useState, useEffect } from 'react';
 import { api, type Estadisticas } from '../services/api';
 import { VARIEDADES, LOGO_URL } from '../data/variedades';
@@ -24,6 +25,7 @@ function Navbar({ onLogin }: { onLogin: () => void }) {
   const navLinks = [
     { href: '#inicio', label: 'Inicio', icon: 'bi-house-door' },
     { href: '#galeria', label: 'Galería', icon: 'bi-images' },
+    { href: '#trabajo', label: 'Trabajo', icon: 'bi-camera-reels' },
     { href: '#nosotros', label: 'Nosotros', icon: 'bi-info-circle' },
     { href: '#productos', label: 'Productos', icon: 'bi-basket3' },
     { href: '#beneficios', label: 'Beneficios', icon: 'bi-star' },
@@ -624,6 +626,7 @@ function Footer({ onLogin }: { onLogin: () => void }) {
             </h4>
             <ul className="space-y-2">
               <li><a href="#inicio" className="text-gray-300 hover:text-white transition-colors flex items-center gap-2"><i className="bi bi-chevron-right text-xs"></i>Inicio</a></li>
+              <li><a href="#trabajo" className="text-gray-300 hover:text-white transition-colors flex items-center gap-2"><i className="bi bi-chevron-right text-xs"></i>Nuestro trabajo</a></li>
               <li><a href="#galeria" className="text-gray-300 hover:text-white transition-colors flex items-center gap-2"><i className="bi bi-chevron-right text-xs"></i>Galería</a></li>
               <li><a href="#nosotros" className="text-gray-300 hover:text-white transition-colors flex items-center gap-2"><i className="bi bi-chevron-right text-xs"></i>Nosotros</a></li>
               <li><a href="#productos" className="text-gray-300 hover:text-white transition-colors flex items-center gap-2"><i className="bi bi-chevron-right text-xs"></i>Productos</a></li>
@@ -681,6 +684,7 @@ export default function LandingPage({ onLogin }: LandingPageProps) {
       <Navbar onLogin={onLogin} />
       <Hero onLogin={onLogin} />
       <Gallery />
+      <GaleriaTrabajo />
       <About />
       <MisionVision />
       <Products />
