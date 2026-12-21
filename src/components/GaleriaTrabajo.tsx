@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { GALERIA, ItemGaleria } from '../data/galeria';
+import RedesSociales from './RedesSociales';
 
 type Filtro = 'todo' | 'foto' | 'video';
 const esVideo = (i: ItemGaleria) => i.tipo !== 'foto';
@@ -79,7 +80,9 @@ export default function GaleriaTrabajo() {
                 {miniatura(item) ? (
                   <img src={miniatura(item)} alt={item.titulo} loading="lazy" className="w-full h-auto block group-hover:scale-105 transition-transform duration-500" />
                 ) : (
-                  <div className="aspect-video bg-gradient-to-br from-green-700 to-green-900"></div>
+                  <div className={`aspect-video flex items-center justify-center ${item.tipo === 'facebook' ? 'bg-gradient-to-br from-[#1877F2] to-[#0b4fb3]' : 'bg-gradient-to-br from-green-700 to-green-900'}`}>
+                    {item.tipo === 'facebook' && <i className="bi bi-facebook text-white/30 text-7xl"></i>}
+                  </div>
                 )}
                 {esVideo(item) && (
                   <span className="absolute inset-0 flex items-center justify-center">
@@ -96,6 +99,11 @@ export default function GaleriaTrabajo() {
             ))}
           </div>
         )}
+
+        <div className="mt-10 text-center">
+          <p className="text-gray-600 mb-3 text-sm">Síguenos para ver más videos y novedades:</p>
+          <RedesSociales conTexto className="justify-center" />
+        </div>
       </div>
 
       {actual && (
@@ -118,6 +126,11 @@ export default function GaleriaTrabajo() {
             {actual.tipo === 'youtube' && (
               <iframe key={actual.id} className="w-full aspect-video max-h-[75vh] rounded-xl" src={`https://www.youtube-nocookie.com/embed/${actual.id}?autoplay=1&rel=0`}
                 title={actual.titulo} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen></iframe>
+            )}
+            {actual.tipo === 'facebook' && (
+              <iframe key={actual.url} className="w-full aspect-video max-h-[75vh] rounded-xl bg-black border-0"
+                src={`https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(actual.url)}&show_text=false&autoplay=true&width=960`}
+                title={actual.titulo} allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share; fullscreen" allowFullScreen></iframe>
             )}
             {actual.tipo === 'video' && <video key={actual.src} src={actual.src} poster={actual.poster} controls autoPlay playsInline className="max-h-[75vh] max-w-full rounded-xl bg-black"></video>}
             <figcaption className="text-center text-white mt-4 px-2">
