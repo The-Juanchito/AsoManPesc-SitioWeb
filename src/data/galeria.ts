@@ -7,6 +7,8 @@
 //  VIDEO de YouTube (recomendado, no pesa en la página):
 //          { tipo: 'youtube', id: 'dQw4w9WgXcQ', titulo: '...', detalle: '...' }
 //          -> "id" es lo que va después de  watch?v=  en el enlace
+//  VIDEO de Facebook (debe ser PÚBLICO; pega el enlace completo del video):
+//          { tipo: 'facebook', url: 'https://www.facebook.com/tupagina/videos/123456789', titulo: '...' }
 //  VIDEO propio (.mp4 corto, máx. ~20 MB):
 //          { tipo: 'video', src: '/galeria/mi-video.mp4', poster: '/galeria/portada.jpg', titulo: '...' }
 //  Opcional en cualquiera: autor: 'Nombre de quien da el testimonio'
@@ -15,6 +17,7 @@
 export type ItemGaleria =
   | { tipo: 'foto'; src: string; titulo: string; detalle?: string; autor?: string }
   | { tipo: 'youtube'; id: string; titulo: string; detalle?: string; autor?: string }
+  | { tipo: 'facebook'; url: string; poster?: string; titulo: string; detalle?: string; autor?: string }
   | { tipo: 'video'; src: string; poster?: string; titulo: string; detalle?: string; autor?: string };
 
 export const GALERIA: ItemGaleria[] = [

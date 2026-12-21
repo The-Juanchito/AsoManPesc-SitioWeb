@@ -1,4 +1,5 @@
 import GaleriaTrabajo from './GaleriaTrabajo';
+import RedesSociales from './RedesSociales';
 import { useState, useEffect } from 'react';
 import { api, type Estadisticas } from '../services/api';
 import { VARIEDADES, LOGO_URL } from '../data/variedades';
@@ -656,6 +657,7 @@ function Footer({ onLogin }: { onLogin: () => void }) {
                 Lun-Sáb 6AM-5PM
               </li>
             </ul>
+            <RedesSociales className="mt-4" />
           </div>
         </div>
 
